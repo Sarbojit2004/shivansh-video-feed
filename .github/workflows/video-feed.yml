@@ -1,0 +1,58 @@
+# Shivansh Electronics: copy new YouTube videos and Shorts to the website's Latest videos page.
+# Scheduled twice an hour (GitHub drops many scheduled runs on quiet repos: on 17 Nov 2026 only 2 of 24 hourly runs
+# started, so a new video waited 3+ hours). ~1,440 Actions minutes a month at most. Can be started by hand.
+name: video-feed
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Optional: video IDs to rebuild, separated by spaces (blank = read the channel's RSS feed)"
+        required: false
+        default: ""
+      backfill:
+        description: "Load every upload of the channel (needs the YT_API_KEY secret)"
+        type: boolean
+        default: false
+concurrency:
+  group: video-feed
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Report a late run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh run list -R "$GITHUB_REPOSITORY" -w video-feed.yml -s success -L 1 --json createdAt -q '.[0].createdAt' 2>/dev/null || true)
+          if [ -n "$last" ]; then
+            gap=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 60 ))
+            echo "minutes since the last successful sync: $gap"
+            if [ "$gap" -gt 75 ]; then echo "::warning::Late run: $gap minutes since the last successful sync (GitHub skipped scheduled runs)"; fi
+          fi
+      - name: Sync YouTube -> Shopify
+        env:
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IDS: ${{ github.event.inputs.ids }}
+          BACKFILL: ${{ github.event.inputs.backfill }}
+        run: |
+          if [ "$BACKFILL" = "true" ]; then
+            python -u video_feed.py --backfill
+          elif [ -n "$IDS" ]; then
+            echo "$IDS" | tr ' ' '\n' > ids.txt
+            python -u video_feed.py --ids ids.txt
+          else
+            python -u video_feed.py
+          fi

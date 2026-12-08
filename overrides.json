@@ -1,0 +1,6 @@
+{
+  "_note": "Hand-checked per video (2026-11-18). brands = the only brand chips the video may show ([] = none). Used when the title alone cannot decide.",
+  "vxcObwXSIU8": {"brands": [], "why": "website launch video: covers the whole store, no single brand"},
+  "M-noBBdYX-U": {"brands": [], "why": "website launch Short: covers the whole store, no single brand"},
+  "PzmynLirfek": {"brands": ["telefunken"], "why": "TELEFUNKEN Diamond Short; KASPER/FONESTAR/RME links are only 'also available' lines"}
+}
