@@ -40,3 +40,6 @@ The private project shared the account's 2,000 free Actions minutes a month; the
 refused. Public projects are not charged. The Shopify keys stay in the project's encrypted secrets. Never commit keys, phone
 numbers or email addresses here. GitHub pauses schedules of public projects after 60 days without commits; the laptop trigger
 switches the job back on.
+
+## Removed videos
+- 2026-12-19: MOTU Universe Short (lcEcp296gxs, handle 17-december-2026-lcecp296gxs) deleted by owner request; excluded in overrides.json (exclude: true) so the job never re-adds it.
