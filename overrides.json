@@ -1,6 +1,21 @@
 {
-  "_note": "Hand-checked per video (2026-11-18). brands = the only brand chips the video may show ([] = none). Used when the title alone cannot decide.",
-  "vxcObwXSIU8": {"brands": [], "why": "website launch video: covers the whole store, no single brand"},
-  "M-noBBdYX-U": {"brands": [], "why": "website launch Short: covers the whole store, no single brand"},
-  "PzmynLirfek": {"brands": ["telefunken"], "why": "TELEFUNKEN Diamond Short; KASPER/FONESTAR/RME links are only 'also available' lines"}
+  "_note": "Hand-checked per video (2026-11-18). brands = the only brand chips the video may show ([] = none). Used when the title alone cannot decide. exclude: true = never show this video on the website.",
+  "vxcObwXSIU8": {
+    "brands": [],
+    "why": "website launch video: covers the whole store, no single brand"
+  },
+  "M-noBBdYX-U": {
+    "brands": [],
+    "why": "website launch Short: covers the whole store, no single brand"
+  },
+  "PzmynLirfek": {
+    "brands": [
+      "telefunken"
+    ],
+    "why": "TELEFUNKEN Diamond Short; KASPER/FONESTAR/RME links are only 'also available' lines"
+  },
+  "lcEcp296gxs": {
+    "exclude": true,
+    "why": "MOTU Universe Short (17 Dec 2026): removed from the website by the owner 2026-12-19; broken thumbnail"
+  }
 }

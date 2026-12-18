@@ -540,6 +540,9 @@ def main():
     new = upd = 0
     # oldest first, so a newly created batch keeps upload order in the admin
     for e in sorted(entries, key=lambda x: x.get("published_at") or ""):
+        if _overrides().get(e["video_id"], {}).get("exclude"):  # removed from the website by the owner: never re-add
+            print(f"  excluded {e['video_id']} (overrides.json)")
+            continue
         old = have.get(e["video_id"])
         if old and not e.get("duration") and old.get("duration"):
             e["duration"], e["duration_seconds"] = old["duration"], int(old.get("duration_seconds") or 0) or None
